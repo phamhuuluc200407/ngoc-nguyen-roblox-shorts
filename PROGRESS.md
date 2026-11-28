@@ -1,0 +1,34 @@
+# Tiến độ dự án
+
+_Cập nhật: 29/11/2026_
+
+## Phim đang làm: "Câu nói bị cấm"
+Kịch bản đã duyệt: `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.md` (2:43, 42 shot).
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Kịch bản v2 | ✅ Đã duyệt |
+| Dàn 11 nhân vật (quần áo thật từ Roblox) | ✅ Xong, đã chụp kiểm tra |
+| Map (cổng + bảng 3 dòng, phố, 10 nhà mái kín, quầy kem, trường, cây đa, bến xe, nhà Na, nhà Bo) | ✅ Xong |
+| Đạo cụ twist 3 (khung ảnh mẹ, bức vẽ bút sáp) | ✅ Xong |
+| Bộ animation R6 (≈66 động tác) | ✅ Xong |
+| Stage (42 shot) + FilmPlayer + EditPreview | ✅ Xong, chạy thử Play shot 7 OK |
+| Kiểm tra bằng ảnh từng shot | 🔶 Đã kiểm: 2, 4, 5, 6, 7, 8, 9, 14, 17, 28, 31, 32, 42. Còn lại chưa kiểm |
+| Quay + xuất video | ⬜ Chưa làm |
+
+## Việc tiếp theo
+1. Mở lại place "cam tạm biệt" trong Roblox Studio. **Kiểm tra các chỉnh sửa cuối phiên (28–29/11) còn hay mất** (nếu người dùng chưa lưu trước khi đóng Studio):
+   - Tóc/kính của Na và Na5Tuoi đã chỉnh để lộ mặt; kính Transparency 0.02.
+   - Ba lô đỏ mới (94969178781492) cho Na; mũ đầu bếp nối lại vào Head.
+   - Phông bức vẽ đổi sang ComicNeueAngular; vị trí bức vẽ dưới sàn `(-70.2, 0.47, 38.7)`.
+   - Stage: chỉnh bố cục các shot 2, 4, 5, 6, 7, 9, 32, 33, 40–42; animation mới Point_Side, Wave_Soft_L, Hold_Hands_R2/L2.
+2. Xuất mã nguồn các script trong Studio vào thư mục `roblox/` của kho này (CastBuilder, HouseBuilder, EditPreview, CNBC.Anims, CNBC.Faces, CNBC.Stage, FilmPlayer).
+3. Kiểm tra bằng ảnh các shot còn lại (đặc biệt 10–13, 15–27, 29–30, 33–41) bằng `require(ServerStorage.EditPreview).Show(n, 0..1)`.
+4. Chạy thử trọn phim trong Play (log `SHOT 1..42`, `DONE`).
+5. Quay theo đoạn ~20–30 giây, xuất theo `docs/quy-uoc/quy-trinh-mau-goc-quay-render.md`.
+
+## Nhật ký
+- 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
+- 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
+- 28–29/11: Bộ animation, Stage 42 shot, FilmPlayer, EditPreview; kiểm tra và chỉnh nhiều shot.
+- 29/11: Tạo kho GitHub để bàn giao.
