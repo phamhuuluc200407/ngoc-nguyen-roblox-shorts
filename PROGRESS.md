@@ -14,10 +14,11 @@ Kịch bản đã duyệt: `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.
 | Bộ animation R6 (≈66 động tác) | ✅ Xong |
 | Stage (42 shot) + FilmPlayer + EditPreview | ✅ Xong, chạy thử Play shot 7 OK |
 | Ngoại hình mẹ Na (người dùng tự tạo trong Studio) | ✅ Bản chuẩn `Workspace.Cast.MeNa`; đã chép sang `ServerStorage.Characters.MeNa` và ảnh `AnhMeNa` trong khung (29/11). Bản cũ ở `ServerStorage.Backup_MeNa_NgoaiHinhCu` |
-| Kiểm tra bằng ảnh từng shot | 🔶 Đã kiểm: 1–17, 28, 29, 31, 32, 42. Còn: 18–27, 30, 33–41 (shot 16 đã sửa nhưng chưa chụp lại được vì Studio ngừng vẽ) |
+| Kiểm tra bằng ảnh từng shot | ✅ Đã kiểm đủ 42 shot trong khung 9:16 (29/11) |
 | Quay + xuất video | ⬜ Chưa làm |
 
 ## Việc tiếp theo
+0. **Chạy thử trọn phim trong Play** (log `SHOT 1..42`, `DONE`), xem lại các shot đã đổi góc 29/11: 3, 10, 11, 13, 15, 16, 18, 19, 21, 22, 23, 24, 26, 36, 38, 39, 40, 41. Kiểm tra gấu bông của Na5Tuoi theo người trong shot 33–35.
 1. Mở lại place "cam tạm biệt" trong Roblox Studio. **Kiểm tra các chỉnh sửa cuối phiên (28–29/11) còn hay mất** (nếu người dùng chưa lưu trước khi đóng Studio):
    - Tóc/kính của Na và Na5Tuoi đã chỉnh để lộ mặt; kính Transparency 0.02.
    - Ba lô đỏ mới (94969178781492) cho Na; mũ đầu bếp nối lại vào Head.
@@ -39,7 +40,9 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 ## Bẫy mới phát hiện (29/11)
 - **Humanoid dựng lại AccessoryWeld** khi model được đưa vào Workspace (theo Attachment) → chỉnh `AccessoryWeld.C1` sẽ bị mất. Muốn dời tóc/kính phải sửa **Attachment trong Handle**. Đã làm vậy cho tóc/kính Na và Na5Tuoi (SS, Cast, CastLineup); giá trị cũ lưu ở thuộc tính `CFrame_Cu` / `C1_Cu`.
 - Phụ kiện hơi trong suốt (0.001–0.02) nằm sau mặt kính `MatKinh` thì không được vẽ → trong ảnh mẹ đặt Transparency 0.
-- `screen_capture` đôi khi chụp lúc texture/cỏ chưa tải → đợi ~2 giây sau `EditPreview.Show` rồi mới chụp.
+- `screen_capture` đôi khi chụp lúc texture/cỏ chưa tải → đợi ~2 giây sau `EditPreview.Show` rồi mới chụp. Studio thu nhỏ thì ảnh chụp trống → nhắc người dùng mở cửa sổ Studio.
+- Ảnh chụp Studio là khung ngang; video là 9:16 → chỉ phần giữa (rộng = cao×9/16) được tính. Nên đặt `CurrentCamera.FieldOfView` = `fov0` của shot trước khi chụp, và kiểm tra bằng phép chiếu đầu nhân vật (|x| ≤ 1 theo khung 9:16).
+- EditPreview giờ cho các phần gắn WeldConstraint vào Torso (vd gấu bông của Na5Tuoi) đi theo tư thế (đánh dấu `WELDFOLLOW`). Trong Play vật lý tự lo.
 
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
@@ -52,3 +55,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11: Chép mẹ Na (bản người dùng tạo) sang ServerStorage.Characters và ảnh trong khung; chụp kiểm tra shot 29 OK (tóc búi + kính hiện rõ); lưu place (version 22).
 - 29/11: Đổi nền ảnh mẹ (NenAnh) sang xám xanh (72,88,104) cho mẹ nổi.
 - 29/11: Kiểm tra & sửa shot: 3 (dời bác đưa thư khỏi ống kính), 10 (góc chéo thấy hốc cây), 12–13 (giờ hoàng hôn 17.6→17.8; shot 13 nâng máy quay lên ngang mặt Na), 15 (góc mới thấy Na + 2 bà + ông kem), 16 (góc chéo + cờ `ev.hocTrong` ẩn KhoBau_* trong FilmPlayer và EditPreview). Sửa tóc/kính Na, Na5Tuoi lộ mặt trong Cast. Lưu place (version 26).
+- 29/11 (đợt 2): Kiểm đủ 42 shot theo khung 9:16. Đổi góc/bố cục: 11, 18, 19 (lên ngang mặt Na), 21 (dời Thung10 trên xe tải để thấy Bo), 22 + 26 (Na nấp sau vách mái chờ, ông/mẹ Bo không bị che; dời MeBo sang (89.4,-4.3) ở 21–23), 23 (góc đối thoại), 24, 36 (cả phố đứng gọn sau lưng, máy cao thấy rõ bảng + ông kem), 38 (cận mặt ông qua vai Na), 39 (góc nghiêng thấy Na ôm ông), 40 (cảnh rộng có cả phố), 41 (chính diện ông + Na vẫy). Sửa EditPreview cho gấu bông theo người. Lưu place (version 32).
