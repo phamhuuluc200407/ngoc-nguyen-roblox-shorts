@@ -13,7 +13,7 @@ Kịch bản đã duyệt: `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.
 | Đạo cụ twist 3 (khung ảnh mẹ, bức vẽ bút sáp) | ✅ Xong |
 | Bộ animation R6 (≈66 động tác) | ✅ Xong |
 | Stage (42 shot) + FilmPlayer + EditPreview | ✅ Xong, chạy thử Play shot 7 OK |
-| Ngoại hình mẹ Na (người dùng tự tạo trong Studio) | ✅ Giữ nguyên ở `Workspace.Cast.MeNa`. ⚠️ `ServerStorage.Characters.MeNa` và ảnh `AnhMeNa` vẫn là ngoại hình cũ, chờ người dùng quyết định có đồng bộ không |
+| Ngoại hình mẹ Na (người dùng tự tạo trong Studio) | ✅ Bản chuẩn `Workspace.Cast.MeNa`; đã chép sang `ServerStorage.Characters.MeNa` và ảnh `AnhMeNa` trong khung (29/11). Bản cũ ở `ServerStorage.Backup_MeNa_NgoaiHinhCu` |
 | Kiểm tra bằng ảnh từng shot | 🔶 Đã kiểm: 2, 4, 5, 6, 7, 8, 9, 14, 17, 28, 31, 32, 42. Còn lại chưa kiểm |
 | Quay + xuất video | ⬜ Chưa làm |
 
@@ -33,7 +33,8 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - Tóc búi nâu `MeNa_Hair` (lớp **Hat**, mesh `rbxassetid://851841856`).
 - Áo `http://www.roblox.com/asset/?id=126444440` (áo xám, cổ trắng, cà vạt đen), quần `http://www.roblox.com/asset/?id=5230807754` (xanh nhạt họa tiết sao).
 - Kính tròn `MeNa_Kinh` (mesh 79181777882325), riêng bản trong Cast.
-- KHÔNG thay bản này bằng bản trong `ServerStorage.Characters.MeNa` (bản đó là ngoại hình cũ). Khi so sánh ngoại hình nhớ tính cả `Hat`, không chỉ `Accessory`.
+- `ServerStorage.Characters.MeNa` và ảnh `KhungAnh.AnhMeNa` (scale 0.36) đã chép từ bản này. Riêng trong ảnh, tóc và kính đặt Transparency 0 vì nằm sau tấm kính `MatKinh` (trong suốt) thì phụ kiện hơi trong suốt bị Roblox không vẽ.
+- Nếu sửa ngoại hình mẹ, sửa ở Cast rồi chép lại sang hai chỗ trên. Khi so sánh ngoại hình nhớ tính cả `Hat`, không chỉ `Accessory`.
 
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
@@ -43,3 +44,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11: Đẩy kịch bản v2 vào `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.md` (lấy từ dự án NGỌC NGUYÊN).
 - 29/11: Đồng bộ ngoại hình mẹ Na (bản người dùng sửa) vào `Workspace.Cast.MeNa` và `CastLineup.MeNa`; chụp kiểm tra hàng diễn viên và shot 32 OK; lưu place (version 19).
 - 29/11: Lỡ thay mẹ Na trong Cast bằng bản ServerStorage (cũ); đã khôi phục nguyên bản người dùng tạo, lưu place.
+- 29/11: Chép mẹ Na (bản người dùng tạo) sang ServerStorage.Characters và ảnh trong khung; chụp kiểm tra shot 29 OK (tóc búi + kính hiện rõ); lưu place (version 22).
