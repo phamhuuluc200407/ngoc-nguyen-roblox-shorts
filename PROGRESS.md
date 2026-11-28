@@ -1,6 +1,6 @@
 # Tiến độ dự án
 
-_Cập nhật: 29/11/2026_
+_Cập nhật: 29/11/2026 (03:40)_
 
 ## Phim đang làm: "Câu nói bị cấm"
 Kịch bản đã duyệt: `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.md` (2:43, 42 shot).
@@ -13,6 +13,7 @@ Kịch bản đã duyệt: `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.
 | Đạo cụ twist 3 (khung ảnh mẹ, bức vẽ bút sáp) | ✅ Xong |
 | Bộ animation R6 (≈66 động tác) | ✅ Xong |
 | Stage (42 shot) + FilmPlayer + EditPreview | ✅ Xong, chạy thử Play shot 7 OK |
+| Ngoại hình mẹ Na (bản người dùng sửa) | ✅ Đã đồng bộ vào `Workspace.Cast` và `CastLineup` (29/11) |
 | Kiểm tra bằng ảnh từng shot | 🔶 Đã kiểm: 2, 4, 5, 6, 7, 8, 9, 14, 17, 28, 31, 32, 42. Còn lại chưa kiểm |
 | Quay + xuất video | ⬜ Chưa làm |
 
@@ -27,9 +28,17 @@ Kịch bản đã duyệt: `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.
 4. Chạy thử trọn phim trong Play (log `SHOT 1..42`, `DONE`).
 5. Quay theo đoạn ~20–30 giây, xuất theo `docs/quy-uoc/quy-trinh-mau-goc-quay-render.md`.
 
+## Ngoại hình mẹ Na (ĐÃ CHỐT, giữ nguyên)
+Người dùng tự sửa, bản gốc ở `ServerStorage.Characters.MeNa` (trùng với ảnh `AnhMeNa` trong khung ảnh):
+- Áo `rbxassetid://77550515851503` (áo len xanh nhạt cổ sơ mi), quần `rbxassetid://264862676` (quần xám, thắt lưng).
+- Tóc: `MeNa_TocLady` (mesh 23725781) + `MeNa_TocBimDai` (mesh 151311443), texture 296404794, màu nâu.
+- Kính tròn `MeNa_Kinh` (mesh 79181777882325), chung kiểu với Na.
+- Mọi bản khác của mẹ (Cast, CastLineup, EditPreview) phải clone từ bản này. Bản cũ cất ở `ServerStorage.Backup_MeNa_Cu`.
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
 - 28–29/11: Bộ animation, Stage 42 shot, FilmPlayer, EditPreview; kiểm tra và chỉnh nhiều shot.
 - 29/11: Tạo kho GitHub để bàn giao.
 - 29/11: Đẩy kịch bản v2 vào `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.md` (lấy từ dự án NGỌC NGUYÊN).
+- 29/11: Đồng bộ ngoại hình mẹ Na (bản người dùng sửa) vào `Workspace.Cast.MeNa` và `CastLineup.MeNa`; chụp kiểm tra hàng diễn viên và shot 32 OK; lưu place (version 19).
