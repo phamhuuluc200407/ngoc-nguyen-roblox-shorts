@@ -45,6 +45,11 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - Ảnh chụp Studio là khung ngang; video là 9:16 → chỉ phần giữa (rộng = cao×9/16) được tính. Nên đặt `CurrentCamera.FieldOfView` = `fov0` của shot trước khi chụp, và kiểm tra bằng phép chiếu đầu nhân vật (|x| ≤ 1 theo khung 9:16).
 - EditPreview giờ cho các phần gắn WeldConstraint vào Torso (vd gấu bông của Na5Tuoi) đi theo tư thế (đánh dấu `WELDFOLLOW`). Trong Play vật lý tự lo.
 
+## Sửa lỗi người dùng báo (29/11, 04:2x)
+- **Mất mái nhà Na:** các shot trong nhà Na (5, 17, 18, 19, 28–31, 38, 39) có `hide={"09_NhaNa"}` → ẩn cả mái, trần, tường trước. Đã bỏ hide ở các shot này (máy quay đều nằm trong nhà nên không cần ẩn). KHÔNG thêm lại `hide` cho nhà Na. Cảnh đêm: đèn trong nhà tự giảm còn 0.18 khi giờ > 19 hoặc < 6 (`NIGHTDIM` trong FilmPlayer + EditPreview).
+- **Đường bị chèn (z-fighting):** `00_Ground.DuongPho` (đá, dài 300) chồng lên `DuongBenXe` (nhựa, x 60..150) cùng độ cao. Đã cắt DuongPho còn x −150..60. Nâng `BacTam` các nhà 0.01 để khỏi chồng `Mong`.
+- **Bo lơ lửng (shot 24):** xe tải chạy theo `ease`, Bo chạy tuyến tính → lệch tới 3.5 stud. Đã thêm `moveEase=true` cho Bo (FilmPlayer đã hỗ trợ; EditPreview vừa thêm hỗ trợ).
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
@@ -58,3 +63,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11: Kiểm tra & sửa shot: 3 (dời bác đưa thư khỏi ống kính), 10 (góc chéo thấy hốc cây), 12–13 (giờ hoàng hôn 17.6→17.8; shot 13 nâng máy quay lên ngang mặt Na), 15 (góc mới thấy Na + 2 bà + ông kem), 16 (góc chéo + cờ `ev.hocTrong` ẩn KhoBau_* trong FilmPlayer và EditPreview). Sửa tóc/kính Na, Na5Tuoi lộ mặt trong Cast. Lưu place (version 26).
 - 29/11 (đợt 2): Kiểm đủ 42 shot theo khung 9:16. Đổi góc/bố cục: 11, 18, 19 (lên ngang mặt Na), 21 (dời Thung10 trên xe tải để thấy Bo), 22 + 26 (Na nấp sau vách mái chờ, ông/mẹ Bo không bị che; dời MeBo sang (89.4,-4.3) ở 21–23), 23 (góc đối thoại), 24, 36 (cả phố đứng gọn sau lưng, máy cao thấy rõ bảng + ông kem), 38 (cận mặt ông qua vai Na), 39 (góc nghiêng thấy Na ôm ông), 40 (cảnh rộng có cả phố), 41 (chính diện ông + Na vẫy). Sửa EditPreview cho gấu bông theo người. Lưu place (version 32).
 - 29/11: Chạy trọn phim trong Play → SHOT 1..42, DONE, không lỗi. Đã gỡ PreviewShot=7/CamFreeze=0.6 còn sót. Kiểm gấu bông Na5Tuoi theo torso trong Play.
+- 29/11: Sửa mất mái nhà Na, đường chồng lấn, Bo lơ lửng shot 24. Lưu place (version 35).
