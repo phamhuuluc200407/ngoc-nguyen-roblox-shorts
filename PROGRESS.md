@@ -32,3 +32,4 @@ Kịch bản đã duyệt: `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
 - 28–29/11: Bộ animation, Stage 42 shot, FilmPlayer, EditPreview; kiểm tra và chỉnh nhiều shot.
 - 29/11: Tạo kho GitHub để bàn giao.
+- 29/11: Đẩy kịch bản v2 vào `docs/phim/cau-noi-bi-cam/kich-ban-cau-noi-bi-cam-v2.md` (lấy từ dự án NGỌC NGUYÊN).
