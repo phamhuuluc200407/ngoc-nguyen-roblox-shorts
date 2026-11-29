@@ -81,6 +81,11 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - Bản cũ: `ServerStorage.Anims_Backup_2911`, `Faces_Backup_2911`, `Stage_Backup_2911`.
 - Cần quay lại bằng OBS rồi chạy `tools/xuat_916_60fps.sh` (viewport bản ghi trước: crop 1422×800 tại x=249, y=189).
 
+## Sửa (29/11, 15:5x)
+- **Hở khớp tay/chân/cổ:** C0/C1 của vai, hông, cổ ở mọi nhân vật lệch ~5% so với kích thước thật (đẩy tay/chân/đầu ra 0.05–0.1 stud). Đã đặt lại theo kích thước part (giữ hướng xoay) cho Cast, CastLineup, ServerStorage.Characters, ảnh mẹ. Giá trị cũ ở thuộc tính `C0Cu`/`C1Cu` của Motor6D. Nếu dựng nhân vật mới bằng ScaleTo, kiểm tra lại khớp.
+- **Nhân vật bị nháy:** `F.Tick` gán lại Texture mỗi khung hình → Roblox tải lại decal → nháy. Giờ chỉ gán khi đổi. Chớp mắt không đổi ảnh nữa mà ẩn mắt + hiện mi khép.
+- **Mắt nhắm:** gói mặt không có mắt nhắm → `F.Closed(head)` vẽ 2 đường mi cong bằng SurfaceGui trên tấm trong suốt `MiMat` hàn trước mặt (SurfaceGui gắn thẳng lên Head bị lưới đầu che). Mặt `face="sleep"`: ông ngủ (shot 17), Na 5 tuổi ngủ gục khi được bế (shot 35). FilmPlayer tạo sẵn mi cho mọi nhân vật (`PRECLOSE`).
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
@@ -100,3 +105,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11 chiều (3): Sửa xe tải biến mất (PivotGoc), shot 14 quay qua khung cửa thay vì xóa tường. Lưu place (version 44).
 - 29/11 chiều (4): Sửa shot 20 camera bám Na, ông quỳ không lún sàn (38, 39). Lưu place (version 45).
 - 29/11 chiều: Xuất bản 1 (1080×1920 60fps) từ OBS. Làm lại chuyển động phụ, chớp mắt, nhép miệng. Lưu place (version 49).
+- 29/11 chiều: Sửa hở khớp, nháy mặt, ông ngủ nhắm mắt. Lưu place (version 51). Chờ quay OBS lại.
