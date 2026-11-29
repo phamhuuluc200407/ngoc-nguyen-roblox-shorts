@@ -50,6 +50,13 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - **Đường bị chèn (z-fighting):** `00_Ground.DuongPho` (đá, dài 300) chồng lên `DuongBenXe` (nhựa, x 60..150) cùng độ cao. Đã cắt DuongPho còn x −150..60. Nâng `BacTam` các nhà 0.01 để khỏi chồng `Mong`.
 - **Bo lơ lửng (shot 24):** xe tải chạy theo `ease`, Bo chạy tuyến tính → lệch tới 3.5 stud. Đã thêm `moveEase=true` cho Bo (FilmPlayer đã hỗ trợ; EditPreview vừa thêm hỗ trợ).
 
+## Sửa lỗi người dùng báo (29/11, 14:2x)
+- **Mất mái/trần nhà (shot 14 nhà Bo; trước đó nhà Na):** mái, trần, đầu hồi, ống khói của 09_NhaNa và 10_NhaBo đã bỏ hậu tố `_HideForCam` → không bao giờ bị ẩn. Chỉ tường trước/cửa sổ/chậu hoa còn được ẩn khi cần.
+- **Nhà phố nhấp nháy (shot 4…):** 288 cặp mặt trùng (z-fighting), lớn nhất là `NepChan` dày bằng `Tuong`. Đã nới nẹp/khung ra 0.03–0.04 và thụt kính/sàn/cửa vào; kích thước cũ lưu ở thuộc tính `SizeCu`. Còn 10 cặp mặt đáy khung cửa trùng đáy tường (quay xuống đất, không thấy).
+- **Động tác:** mẹ Bo shot 23 dùng `Bow_Goodbye` (chắp tay cúi chào → đứng lên vẫy 2 nhịp → hạ tay; bù góc hông để chân thẳng). `Wave_Soft_L` (Na cuối phim) và `Wave_Teddy` (Na 5 tuổi) viết lại mềm hơn. Anims hỗ trợ `smooth=true` (spline Catmull-Rom).
+- **Khung dọc 9:16:** `Workspace.Vertical=false` còn sót làm phim ra 16:9 → đã xóa (mặc định dọc, camera lăn 90°). Sửa `wideFov`: `tan(c/2)=tan(fov/2)*9/16` để khớp bố cục 9:16 đã kiểm. Thêm khung an toàn (dải tối 2 bên = phần bị cắt khi xuất; tắt bằng `Workspace.SafeFrame=false`). Xuất: `transpose=2,crop=H:H*16/9`, scale 1080×1920.
+- Lưu ý: khung xem Studio hiện chỉ cao ~643 px → video gốc 643×1143 rồi phóng lên 1080×1920. Muốn nét hơn: phóng to cửa sổ, đóng các bảng, bật DSR/VSR.
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
@@ -64,3 +71,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11 (đợt 2): Kiểm đủ 42 shot theo khung 9:16. Đổi góc/bố cục: 11, 18, 19 (lên ngang mặt Na), 21 (dời Thung10 trên xe tải để thấy Bo), 22 + 26 (Na nấp sau vách mái chờ, ông/mẹ Bo không bị che; dời MeBo sang (89.4,-4.3) ở 21–23), 23 (góc đối thoại), 24, 36 (cả phố đứng gọn sau lưng, máy cao thấy rõ bảng + ông kem), 38 (cận mặt ông qua vai Na), 39 (góc nghiêng thấy Na ôm ông), 40 (cảnh rộng có cả phố), 41 (chính diện ông + Na vẫy). Sửa EditPreview cho gấu bông theo người. Lưu place (version 32).
 - 29/11: Chạy trọn phim trong Play → SHOT 1..42, DONE, không lỗi. Đã gỡ PreviewShot=7/CamFreeze=0.6 còn sót. Kiểm gấu bông Na5Tuoi theo torso trong Play.
 - 29/11: Sửa mất mái nhà Na, đường chồng lấn, Bo lơ lửng shot 24. Lưu place (version 35).
+- 29/11 chiều: Sửa mái nhà Bo/Na, z-fighting nhà phố, động tác chào mẹ Bo + vẫy của Na, khung dọc 9:16. Lưu place (version 40).
