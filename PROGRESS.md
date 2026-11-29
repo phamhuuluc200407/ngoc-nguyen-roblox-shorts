@@ -86,6 +86,9 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - **Nhân vật bị nháy:** `F.Tick` gán lại Texture mỗi khung hình → Roblox tải lại decal → nháy. Giờ chỉ gán khi đổi. Chớp mắt không đổi ảnh nữa mà ẩn mắt + hiện mi khép.
 - **Mắt nhắm:** gói mặt không có mắt nhắm → `F.Closed(head)` vẽ 2 đường mi cong bằng SurfaceGui trên tấm trong suốt `MiMat` hàn trước mặt (SurfaceGui gắn thẳng lên Head bị lưới đầu che). Mặt `face="sleep"`: ông ngủ (shot 17), Na 5 tuổi ngủ gục khi được bế (shot 35). FilmPlayer tạo sẵn mi cho mọi nhân vật (`PRECLOSE`).
 
+## Sửa tóc cô giáo chớp trắng (29/11, 16:0x)
+- Tóc `CoGiao_TocDenDai` là SpecialMesh có ảnh tải riêng; khi cô từ chỗ giấu vào shot 40, ảnh tải chậm 1 khung → lộ màu nền xám trắng. Đã: (1) FilmPlayer `PRELOAD` — ContentProvider:PreloadAsync(cast, map, CNBC) trong màn đen đầu (~4.4 s, màn đen đầu giờ ~8.4 s); (2) đổi màu nền tóc cô giáo sang tối (25,22,22), màu cũ ở thuộc tính `ColorCu`. KHÔNG đổi tóc các nhân vật khác (mẹ Na đã chốt).
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
