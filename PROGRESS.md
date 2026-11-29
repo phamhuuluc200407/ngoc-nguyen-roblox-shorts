@@ -54,8 +54,13 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - **Mất mái/trần nhà (shot 14 nhà Bo; trước đó nhà Na):** mái, trần, đầu hồi, ống khói của 09_NhaNa và 10_NhaBo đã bỏ hậu tố `_HideForCam` → không bao giờ bị ẩn. Chỉ tường trước/cửa sổ/chậu hoa còn được ẩn khi cần.
 - **Nhà phố nhấp nháy (shot 4…):** 288 cặp mặt trùng (z-fighting), lớn nhất là `NepChan` dày bằng `Tuong`. Đã nới nẹp/khung ra 0.03–0.04 và thụt kính/sàn/cửa vào; kích thước cũ lưu ở thuộc tính `SizeCu`. Còn 10 cặp mặt đáy khung cửa trùng đáy tường (quay xuống đất, không thấy).
 - **Động tác:** mẹ Bo shot 23 dùng `Bow_Goodbye` (chắp tay cúi chào → đứng lên vẫy 2 nhịp → hạ tay; bù góc hông để chân thẳng). `Wave_Soft_L` (Na cuối phim) và `Wave_Teddy` (Na 5 tuổi) viết lại mềm hơn. Anims hỗ trợ `smooth=true` (spline Catmull-Rom).
-- **Khung dọc 9:16:** `Workspace.Vertical=false` còn sót làm phim ra 16:9 → đã xóa (mặc định dọc, camera lăn 90°). Sửa `wideFov`: `tan(c/2)=tan(fov/2)*9/16` để khớp bố cục 9:16 đã kiểm. Thêm khung an toàn (dải tối 2 bên = phần bị cắt khi xuất; tắt bằng `Workspace.SafeFrame=false`). Xuất: `transpose=2,crop=H:H*16/9`, scale 1080×1920.
+- **Khung dọc 9:16:** `Workspace.Vertical=false` còn sót làm phim ra 16:9 → đã xóa (mặc định dọc, camera lăn 90°). Sửa `wideFov`: `tan(c/2)=tan(fov/2)*9/16` để khớp bố cục 9:16 đã kiểm. Khung an toàn (dải tối 2 bên) mặc định TẮT vì người dùng thấy như lỗi; bật bằng `Workspace.SafeFrame=true` khi cần căn khung. Xuất: `transpose=2,crop=H:H*16/9`, scale 1080×1920.
 - Lưu ý: khung xem Studio hiện chỉ cao ~643 px → video gốc 643×1143 rồi phóng lên 1080×1920. Muốn nét hơn: phóng to cửa sổ, đóng các bảng, bật DSR/VSR.
+
+## Sửa lỗi người dùng báo (29/11, 14:4x)
+- **Na bay lên khi vào nhà Bo (shot 14):** tia dò mặt đất phóng từ y=6.5 chạm `KhungCuaTren` → nhấc nhân vật lên 6.5. Đã hạ điểm phóng xuống y=3.5 (FilmPlayer + EditPreview). Đã quét: không còn vị trí nào khác bị ảnh hưởng.
+- **Cảnh đầu phim quá gần:** đo % chiều cao khung 9:16 mỗi nhân vật chiếm; lùi máy theo hướng nhìn cũ cho shot 2, 5, 7, 10, 14, 16 (nhắm 45–60%). Shot 7: giảm dolly, Na/Bo đứng sát quầy kem hơn. Shot 13 (zoom cận cố ý) giữ nguyên.
+- **Na chồng vào tay ông khi dắt đi (shot 27, cả shot 4):** tâm hai người cách 1.7 stud < tổng nửa bề ngang thân. Đã giãn ra 3.2 stud; `Walk_Hold_L/R` tay nắm dang ra 4° (trước là −12° khép vào người). Kiểm bằng GetPartsInPart: không còn chồng (trừ tay chạm tay), hai bàn tay cách ~0.5 stud.
 
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
@@ -72,3 +77,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11: Chạy trọn phim trong Play → SHOT 1..42, DONE, không lỗi. Đã gỡ PreviewShot=7/CamFreeze=0.6 còn sót. Kiểm gấu bông Na5Tuoi theo torso trong Play.
 - 29/11: Sửa mất mái nhà Na, đường chồng lấn, Bo lơ lửng shot 24. Lưu place (version 35).
 - 29/11 chiều: Sửa mái nhà Bo/Na, z-fighting nhà phố, động tác chào mẹ Bo + vẫy của Na, khung dọc 9:16. Lưu place (version 40).
+- 29/11 chiều (2): Bỏ viền đen, sửa Na bay lên ở nhà Bo, lùi máy cảnh đầu phim, sửa Na chồng tay ông (shot 4, 27). Lưu place (version 42).
