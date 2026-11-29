@@ -89,6 +89,12 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 ## Sửa tóc cô giáo chớp trắng (29/11, 16:0x)
 - Tóc `CoGiao_TocDenDai` là SpecialMesh có ảnh tải riêng; khi cô từ chỗ giấu vào shot 40, ảnh tải chậm 1 khung → lộ màu nền xám trắng. Đã: (1) FilmPlayer `PRELOAD` — ContentProvider:PreloadAsync(cast, map, CNBC) trong màn đen đầu (~4.4 s, màn đen đầu giờ ~8.4 s); (2) đổi màu nền tóc cô giáo sang tối (25,22,22), màu cũ ở thuộc tính `ColorCu`. KHÔNG đổi tóc các nhân vật khác (mẹ Na đã chốt).
 
+## Sửa chớp 1 khung khi chuyển shot + mặt nhòe khi đổi cảm xúc (29/11, 16:1x)
+- Phân tích bản OBS 15-21-51: chớp 1 khung ngay đầu mỗi shot (vd 0:23, 2:23): khung đầu diễn viên đã dời chỗ nhưng tư thế chưa áp, phụ kiện (mũ, tóc) chưa bám → ông mất mũ/đứng thẳng, tóc cô giáo "chớp trắng".
+- FilmPlayer `PREPOSE`: mỗi lần chuyển shot hiện màn đen 3 khung, áp tư thế, rồi mới hiện; đã kiểm trong Play: tư thế + mũ đúng từ khung đen thứ 2. `tools/xuat_916_60fps.sh` tự bỏ khung đen (blackframe pblack ≥ 97 %; cảnh tối nhất phim chỉ ~39 %).
+- `PRELOAD` thêm toàn bộ ảnh biểu cảm (Brows/Eyes/EyeCol/Mouth/khẩu hình) + giữ "nóng" bằng decal ẩn `FaceWarm` → đổi cảm xúc không bị nhòe.
+- Script xuất mới tự tìm đoạn phim: hết màn đen dài (≥3 s) cuối cùng trước phim → đầu màn đen cuối.
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
