@@ -74,6 +74,13 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - Công cụ `video_capture` của Studio MCP chỉ ~10–15 fps (thử đoạn 40–42: 225 khung/22 s, rớt 112) → không đạt 60 fps. Người dùng chọn **ghi bằng OBS 60 fps**, sau đó chạy `tools/xuat_916_60fps.sh input output` (tìm hết màn đen đầu ≥3 s, cắt giữa H×16/9, xoay `transpose=2`, 1080×1920, 60 fps, x264 crf 14).
 - FilmPlayer ẩn thanh menu Roblox khi chạy (`HIDECORE`). Đã xóa FilmFrom/FilmTo → bấm Play là chạy cả phim 2:43 (4 s màn đen đầu, màn đen khi hết).
 
+## Animation & biểu cảm sống động hơn (29/11, 15:4x)
+- `CNBC.Anims`: thêm lớp `A.Life` cộng vào mọi animation (thở, đầu đảo nhẹ, tay đung đưa, dồn trọng tâm; đi/chạy có nhún, xoay thân, đầu bù; nói có gật). Tay đang nắm/ôm/bế không bị lắc. Mọi animation lặp ≥3 khung tự dùng spline mềm. Chuyển động tác 0.2 s → 0.4 s có ease.
+- `CNBC.Faces`: thêm `F.Tick` — chớp mắt (mắt Bored + ẩn mắt 0.15 s, chu kỳ 2.8–4.6 s theo nhân vật, có lúc chớp đôi) và nhép miệng theo khẩu hình trong gói 134181482371523 (Extra Mouths 3: A/I, E, O/U, C-S-T, F-V, L, cười nói) khi thoại.
+- `Stage`: thêm `talk={{t0,t1}}` cho người nói ở shot 7, 11, 12, 13, 21, 22, 23, 26, 27, 38, 42.
+- Bản cũ: `ServerStorage.Anims_Backup_2911`, `Faces_Backup_2911`, `Stage_Backup_2911`.
+- Cần quay lại bằng OBS rồi chạy `tools/xuat_916_60fps.sh` (viewport bản ghi trước: crop 1422×800 tại x=249, y=189).
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
@@ -92,3 +99,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11 chiều (2): Bỏ viền đen, sửa Na bay lên ở nhà Bo, lùi máy cảnh đầu phim, sửa Na chồng tay ông (shot 4, 27). Lưu place (version 42).
 - 29/11 chiều (3): Sửa xe tải biến mất (PivotGoc), shot 14 quay qua khung cửa thay vì xóa tường. Lưu place (version 44).
 - 29/11 chiều (4): Sửa shot 20 camera bám Na, ông quỳ không lún sàn (38, 39). Lưu place (version 45).
+- 29/11 chiều: Xuất bản 1 (1080×1920 60fps) từ OBS. Làm lại chuyển động phụ, chớp mắt, nhép miệng. Lưu place (version 49).
