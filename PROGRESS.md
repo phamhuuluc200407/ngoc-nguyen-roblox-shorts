@@ -70,6 +70,10 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - **Shot 20 (Na chạy ra bến xe) máy không bắt Na:** camera cũ đi tuyến tính 14 stud trong khi Na chạy 20 stud → Na trôi khỏi khung. Giờ camera bám theo Na: cùng độ lệch (−5.5, 3.3, −5.5) đầu/cuối, Na `moveEase=true` khớp nhịp camera; Na luôn ở x≈0.3 trong khung 9:16.
 - **Ông lún sàn khi quỳ (shot 38, 39):** `Kneel`/`Hug_Kneel` chỉ gập chân phải, chân trái thẳng đứng nên cắm xuống sàn 0.75 stud. Thêm gập chân trái (LL −74/−70) và hạ thân ít hơn (0.85/0.95). Điểm thấp nhất giờ 0.48/0.42 (sàn 0.36).
 
+## Quay & xuất (29/11, 15:1x)
+- Công cụ `video_capture` của Studio MCP chỉ ~10–15 fps (thử đoạn 40–42: 225 khung/22 s, rớt 112) → không đạt 60 fps. Người dùng chọn **ghi bằng OBS 60 fps**, sau đó chạy `tools/xuat_916_60fps.sh input output` (tìm hết màn đen đầu ≥3 s, cắt giữa H×16/9, xoay `transpose=2`, 1080×1920, 60 fps, x264 crf 14).
+- FilmPlayer ẩn thanh menu Roblox khi chạy (`HIDECORE`). Đã xóa FilmFrom/FilmTo → bấm Play là chạy cả phim 2:43 (4 s màn đen đầu, màn đen khi hết).
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
