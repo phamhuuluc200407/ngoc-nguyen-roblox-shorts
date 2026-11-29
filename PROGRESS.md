@@ -66,6 +66,10 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - **Xe tải biến mất, Bo ngồi giữa không (shot 21–24):** sau khi dừng Play (Team Create), Studio giữ lại vị trí xe đã bị FilmPlayer giấu xuống −300; FilmPlayer lại lấy vị trí gốc = vị trí hiện tại → xe luôn ở dưới đất. Đã lưu thuộc tính `PivotGoc` cho `XeTaiThung` và `XeBuytVang`; FilmPlayer và EditPreview dùng `PivotGoc`. Lưu ý: sau mỗi lần Play, xe trong Edit có thể lại nằm dưới đất — vô hại cho phim, EditPreview tự đưa về.
 - **Tường nhà Bo bị xóa khi Na đi vào (shot 14):** bỏ `hide`. Máy quay đi thẳng trục khung cửa (x = −31), cao 5.2→5.6 nhìn chéo xuống qua đầu Na thấy phòng trống; Na dừng ở ngưỡng cửa (z = 21). Cửa chính đã mở sẵn.
 
+## Sửa lỗi người dùng báo (29/11, 15:0x)
+- **Shot 20 (Na chạy ra bến xe) máy không bắt Na:** camera cũ đi tuyến tính 14 stud trong khi Na chạy 20 stud → Na trôi khỏi khung. Giờ camera bám theo Na: cùng độ lệch (−5.5, 3.3, −5.5) đầu/cuối, Na `moveEase=true` khớp nhịp camera; Na luôn ở x≈0.3 trong khung 9:16.
+- **Ông lún sàn khi quỳ (shot 38, 39):** `Kneel`/`Hug_Kneel` chỉ gập chân phải, chân trái thẳng đứng nên cắm xuống sàn 0.75 stud. Thêm gập chân trái (LL −74/−70) và hạ thân ít hơn (0.85/0.95). Điểm thấp nhất giờ 0.48/0.42 (sàn 0.36).
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
@@ -83,3 +87,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11 chiều: Sửa mái nhà Bo/Na, z-fighting nhà phố, động tác chào mẹ Bo + vẫy của Na, khung dọc 9:16. Lưu place (version 40).
 - 29/11 chiều (2): Bỏ viền đen, sửa Na bay lên ở nhà Bo, lùi máy cảnh đầu phim, sửa Na chồng tay ông (shot 4, 27). Lưu place (version 42).
 - 29/11 chiều (3): Sửa xe tải biến mất (PivotGoc), shot 14 quay qua khung cửa thay vì xóa tường. Lưu place (version 44).
+- 29/11 chiều (4): Sửa shot 20 camera bám Na, ông quỳ không lún sàn (38, 39). Lưu place (version 45).
