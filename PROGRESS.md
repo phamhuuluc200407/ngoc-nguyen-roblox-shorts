@@ -62,6 +62,10 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - **Cảnh đầu phim quá gần:** đo % chiều cao khung 9:16 mỗi nhân vật chiếm; lùi máy theo hướng nhìn cũ cho shot 2, 5, 7, 10, 14, 16 (nhắm 45–60%). Shot 7: giảm dolly, Na/Bo đứng sát quầy kem hơn. Shot 13 (zoom cận cố ý) giữ nguyên.
 - **Na chồng vào tay ông khi dắt đi (shot 27, cả shot 4):** tâm hai người cách 1.7 stud < tổng nửa bề ngang thân. Đã giãn ra 3.2 stud; `Walk_Hold_L/R` tay nắm dang ra 4° (trước là −12° khép vào người). Kiểm bằng GetPartsInPart: không còn chồng (trừ tay chạm tay), hai bàn tay cách ~0.5 stud.
 
+## Sửa lỗi người dùng báo (29/11, 14:5x)
+- **Xe tải biến mất, Bo ngồi giữa không (shot 21–24):** sau khi dừng Play (Team Create), Studio giữ lại vị trí xe đã bị FilmPlayer giấu xuống −300; FilmPlayer lại lấy vị trí gốc = vị trí hiện tại → xe luôn ở dưới đất. Đã lưu thuộc tính `PivotGoc` cho `XeTaiThung` và `XeBuytVang`; FilmPlayer và EditPreview dùng `PivotGoc`. Lưu ý: sau mỗi lần Play, xe trong Edit có thể lại nằm dưới đất — vô hại cho phim, EditPreview tự đưa về.
+- **Tường nhà Bo bị xóa khi Na đi vào (shot 14):** bỏ `hide`. Máy quay đi thẳng trục khung cửa (x = −31), cao 5.2→5.6 nhìn chéo xuống qua đầu Na thấy phòng trống; Na dừng ở ngưỡng cửa (z = 21). Cửa chính đã mở sẵn.
+
 ## Nhật ký
 - 28/11: Viết kịch bản "Câu nói bị cấm" (bản 1 bị chê khó hiểu → viết lại v2 với chuỗi logic rõ, người dùng duyệt). Đặt quy ước Na, nhịp dồn dập, cách làm kịch bản mẫu.
 - 28/11: Dựng nhân vật, map; người dùng yêu cầu nhà có mái kín, quần áo thật, sửa bánh xe → đã làm. Sửa đầu ông nội (bỏ tóc chèn mũ), đổi ngoại hình mẹ Na (tóc nâu búi, chỉ chung kính).
@@ -78,3 +82,4 @@ Người dùng tự tạo trong Roblox Studio, bản chuẩn là `Workspace.Cast
 - 29/11: Sửa mất mái nhà Na, đường chồng lấn, Bo lơ lửng shot 24. Lưu place (version 35).
 - 29/11 chiều: Sửa mái nhà Bo/Na, z-fighting nhà phố, động tác chào mẹ Bo + vẫy của Na, khung dọc 9:16. Lưu place (version 40).
 - 29/11 chiều (2): Bỏ viền đen, sửa Na bay lên ở nhà Bo, lùi máy cảnh đầu phim, sửa Na chồng tay ông (shot 4, 27). Lưu place (version 42).
+- 29/11 chiều (3): Sửa xe tải biến mất (PivotGoc), shot 14 quay qua khung cửa thay vì xóa tường. Lưu place (version 44).
